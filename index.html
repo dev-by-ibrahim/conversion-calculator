@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Convert units and currencies quickly with a clean and reliable converter.">
+  <title>ConvertSphere | Unit and Currency Converter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <h1>ConvertSphere</h1>
+    <p>Fast unit conversions with a primary focus on currency exchange.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-labelledby="currencyTitle">
+      <h2 id="currencyTitle">Currency Converter</h2>
+      <p class="hint">Includes EGP to USD and more.</p>
+
+      <div class="row">
+        <label for="currencyAmount">Amount</label>
+        <input id="currencyAmount" type="number" min="0" step="0.01" value="1">
+      </div>
+
+      <div class="split">
+        <div class="row">
+          <label for="fromCurrency">From</label>
+          <select id="fromCurrency">
+            <option value="EGP" selected>EGP</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="toCurrency">To</label>
+          <select id="toCurrency">
+            <option value="USD" selected>USD</option>
+            <option value="EGP">EGP</option>
+            <option value="EUR">EUR</option>
+            <option value="GBP">GBP</option>
+            <option value="SAR">SAR</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="convertCurrency">Convert Currency</button>
+        <button id="swapCurrency" class="secondary">Swap</button>
+      </div>
+
+      <p id="currencyResult" class="result">Result: --</p>
+    </section>
+
+    <section class="card" aria-labelledby="unitTitle">
+      <h2 id="unitTitle">Unit Converter</h2>
+      <p class="hint">Convert weight like pound to kilogram and more.</p>
+
+      <div class="row">
+        <label for="unitAmount">Value</label>
+        <input id="unitAmount" type="number" min="0" step="0.01" value="1">
+      </div>
+
+      <div class="split">
+        <div class="row">
+          <label for="fromUnit">From</label>
+          <select id="fromUnit">
+            <option value="lb" selected>Pound (lb)</option>
+            <option value="kg">Kilogram (kg)</option>
+            <option value="g">Gram (g)</option>
+            <option value="oz">Ounce (oz)</option>
+          </select>
+        </div>
+        <div class="row">
+          <label for="toUnit">To</label>
+          <select id="toUnit">
+            <option value="kg" selected>Kilogram (kg)</option>
+            <option value="lb">Pound (lb)</option>
+            <option value="g">Gram (g)</option>
+            <option value="oz">Ounce (oz)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="convertUnit">Convert Unit</button>
+        <button id="swapUnit" class="secondary">Swap</button>
+      </div>
+
+      <p id="unitResult" class="result">Result: --</p>
+    </section>
+
+    <section class="card" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">Conversion History</h2>
+      <ul id="historyList" class="history"></ul>
+      <button id="clearHistory" class="secondary">Clear History</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
