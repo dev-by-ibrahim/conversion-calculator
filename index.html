@@ -102,9 +102,36 @@
     <section class="card" aria-labelledby="historyTitle">
       <h2 id="historyTitle">Conversion History</h2>
       <ul id="historyList" class="history"></ul>
-      <button id="clearHistory" class="secondary">Clear History</button>
+      <div class="actions">
+        <button id="clearHistory" class="secondary">Clear History</button>
+        <button id="exportHistory">Export Conversions</button>
+      </div>
+    </section>
+
+    <div class="divider" role="presentation"></div>
+
+    <section class="card" aria-labelledby="newsletterTitle">
+      <h2 id="newsletterTitle">Newsletter Signup</h2>
+      <p class="hint">Get updates about new conversion tools and rates.</p>
+      <form id="newsletterForm" class="newsletter-form" novalidate>
+        <input id="newsletterEmail" type="email" placeholder="you@example.com" required>
+        <button type="submit">Subscribe</button>
+      </form>
+      <p id="newsletterFeedback" class="result">Status: --</p>
     </section>
   </main>
+
+  <div class="modal" id="updatesModal" role="dialog" aria-modal="true" aria-labelledby="updatesTitle" hidden>
+    <div class="modal-card">
+      <h3 id="updatesTitle">Latest Updates</h3>
+      <ul>
+        <li>New export option for your conversion history.</li>
+        <li>Improved conversion performance and UI clarity.</li>
+        <li>Newsletter signup for future feature updates.</li>
+      </ul>
+      <button id="closeUpdates" type="button">Got it</button>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

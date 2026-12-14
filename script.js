@@ -29,13 +29,21 @@ const unitResult = document.getElementById("unitResult");
 
 const historyList = document.getElementById("historyList");
 const clearHistoryBtn = document.getElementById("clearHistory");
+const exportHistoryBtn = document.getElementById("exportHistory");
+
+const newsletterForm = document.getElementById("newsletterForm");
+const newsletterEmail = document.getElementById("newsletterEmail");
+const newsletterFeedback = document.getElementById("newsletterFeedback");
+
+const updatesModal = document.getElementById("updatesModal");
+const closeUpdatesBtn = document.getElementById("closeUpdates");
 
 let history = [];
 
 function addHistory(text) {
   history.unshift(text);
-  if (history.length > 12) {
-    history = history.slice(0, 12);
+  if (history.length > 20) {
+    history = history.slice(0, 20);
   }
   renderHistory();
 }
@@ -88,6 +96,54 @@ function swapValues(firstSelect, secondSelect) {
   secondSelect.value = temp;
 }
 
+function validateEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function handleNewsletterSubmit(event) {
+  event.preventDefault();
+  const email = newsletterEmail.value.trim();
+
+  if (!email) {
+    newsletterFeedback.textContent = "Status: Please enter your email.";
+    return;
+  }
+
+  if (!validateEmail(email)) {
+    newsletterFeedback.textContent = "Status: Please enter a valid email address.";
+    return;
+  }
+
+  newsletterFeedback.textContent = "Status: Subscribed successfully.";
+  newsletterForm.reset();
+}
+
+function exportHistory() {
+  if (history.length === 0) {
+    alert("No conversion history to export yet.");
+    return;
+  }
+
+  const content = ["Conversion History", ...history].join("\n");
+  const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "conversion-history.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+}
+
+function showUpdatesPopup() {
+  updatesModal.hidden = false;
+}
+
+function closeUpdatesPopup() {
+  updatesModal.hidden = true;
+}
+
 convertCurrencyBtn.addEventListener("click", convertCurrency);
 convertUnitBtn.addEventListener("click", convertUnit);
 
@@ -106,4 +162,14 @@ clearHistoryBtn.addEventListener("click", () => {
   renderHistory();
 });
 
+exportHistoryBtn.addEventListener("click", exportHistory);
+newsletterForm.addEventListener("submit", handleNewsletterSubmit);
+closeUpdatesBtn.addEventListener("click", closeUpdatesPopup);
+updatesModal.addEventListener("click", (event) => {
+  if (event.target === updatesModal) {
+    closeUpdatesPopup();
+  }
+});
+
 renderHistory();
+showUpdatesPopup();
